@@ -1,13 +1,19 @@
 import json
 import re
-import time
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.giants.com"
+
 DEPTH_CHART_URL = BASE_URL + "/team/depth-chart"
+
+INJURY_URL = (
+    "https://raw.githubusercontent.com/"
+    "Giants-Digital/giants-injury-report/"
+    "refs/heads/main/data/injury-data.json"
+)
 
 session = requests.Session()
 session.headers.update({
@@ -17,7 +23,108 @@ session.headers.update({
 headshot_cache = {}
 
 
-def get_headshot(profile_url, player_name):
+def normalize_name(name):
+    return re.sub(
+        r"\s+",
+        " ",
+        str(name).strip().lower()
+    )
+
+
+def normalize_profile(url):
+    if not url:
+        return ""
+
+    path = urlparse(urljoin(BASE_URL, url)).path
+
+    return path.rstrip("/").lower()
+
+
+def get_injury_headshots():
+
+    images_by_profile = {}
+    images_by_name = {}
+
+    try:
+        response = session.get(INJURY_URL, timeout=30)
+        response.raise_for_status()
+
+        data = response.json()
+
+        weeks = data.get("weeks", {})
+
+        if not isinstance(weeks, dict):
+            return images_by_profile, images_by_name
+
+        current = data.get("current")
+
+        # Prioritize the current week, then older weeks.
+        week_ids = list(weeks.keys())
+
+        if current in week_ids:
+            week_ids.remove(current)
+            week_ids.insert(0, current)
+
+        for week_id in week_ids:
+
+            week = weeks.get(week_id, {})
+
+            teams = week.get("teams", [])
+
+            # Support either a single team or a list.
+            if isinstance(teams, dict):
+                teams = [teams]
+
+            if not isinstance(teams, list):
+                continue
+
+            for team in teams:
+
+                if not isinstance(team, dict):
+                    continue
+
+                if team.get("club") != "New York Giants":
+                    continue
+
+                for player in team.get("players", []):
+
+                    if not isinstance(player, dict):
+                        continue
+
+                    name = player.get("name", "")
+                    image = player.get("img", "")
+                    profile = player.get("href", "")
+
+                    if not image or not image.startswith("https://"):
+                        continue
+
+                    profile_key = normalize_profile(profile)
+                    name_key = normalize_name(name)
+
+                    if profile_key:
+                        images_by_profile.setdefault(
+                            profile_key,
+                            image
+                        )
+
+                    if name_key:
+                        images_by_name.setdefault(
+                            name_key,
+                            image
+                        )
+
+        print(
+            "Injury report headshots loaded:",
+            len(images_by_name)
+        )
+
+    except (requests.RequestException, ValueError) as error:
+        print("Could not load injury report images:", error)
+
+    return images_by_profile, images_by_name
+
+
+def get_roster_headshot(profile_url, player_name):
 
     if not profile_url:
         return ""
@@ -25,44 +132,54 @@ def get_headshot(profile_url, player_name):
     if profile_url in headshot_cache:
         return headshot_cache[profile_url]
 
+    image_url = ""
+
     try:
         response = session.get(profile_url, timeout=30)
         response.raise_for_status()
 
         soup = BeautifulSoup(response.text, "html.parser")
 
-        images = soup.find_all("img")
-
-        # Look for the player's official roster image.
-        for img in images:
+        for img in soup.find_all("img"):
 
             alt = img.get("alt", "").lower()
-            src = img.get("src") or img.get("data-src") or ""
 
-            if not src:
-                continue
+            src = (
+                img.get("src")
+                or img.get("data-src")
+                or ""
+            )
 
             if (
-                player_name.lower() in alt
+                normalize_name(player_name) in alt
                 and "static.clubs.nfl.com" in src
             ):
+
                 image_url = urljoin(profile_url, src)
 
-                headshot_cache[profile_url] = image_url
+                # Use the same face-focused crop
+                # as the injury report.
+                image_url = re.sub(
+                    r"/image/upload/.*?/giants/",
+                    "/image/upload/"
+                    "c_fill,g_face,h_400,w_400/"
+                    "f_auto/giants/",
+                    image_url
+                )
 
-                return image_url
-
-        print(f"No headshot found: {player_name}")
+                break
 
     except requests.RequestException as error:
-        print(f"Error retrieving {player_name}: {error}")
+        print(f"Headshot error for {player_name}: {error}")
 
-    headshot_cache[profile_url] = ""
+    headshot_cache[profile_url] = image_url
 
-    return ""
+    return image_url
 
 
 def main():
+
+    injury_profiles, injury_names = get_injury_headshots()
 
     response = session.get(
         DEPTH_CHART_URL,
@@ -124,23 +241,39 @@ def main():
                         link["href"]
                     )
 
-                headshot = get_headshot(
-                    profile_url,
-                    name
+                profile_key = normalize_profile(profile_url)
+                name_key = normalize_name(name)
+
+                # First try the injury report.
+                image = (
+                    injury_profiles.get(profile_key)
+                    or injury_names.get(name_key)
                 )
+
+                source = "INJURY REPORT"
+
+                # Fall back to the player's roster page.
+                if not image:
+                    image = get_roster_headshot(
+                        profile_url,
+                        name
+                    )
+
+                    source = (
+                        "ROSTER"
+                        if image
+                        else "MISSING"
+                    )
 
                 players.append({
                     "name": name,
-                    "image": headshot,
+                    "image": image or "",
                     "profile": profile_url
                 })
 
                 print(
-                    f"{position}: {name} | "
-                    f"Image: {'YES' if headshot else 'NO'}"
+                    f"{position}: {name} | {source}"
                 )
-
-                time.sleep(0.2)
 
             depth_chart[section].append({
                 "position": position,
