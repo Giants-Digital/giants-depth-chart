@@ -27,6 +27,9 @@ jobs:
       - name: Fetch depth chart
         run: python fetch_depth_chart.py
 
+      - name: Test player headshots
+        run: python test_headshots.py 
+
       - name: Commit updated JSON
         run: |
           git config user.name "github-actions[bot]"
