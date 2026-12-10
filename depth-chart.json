@@ -3,82 +3,186 @@
     {
       "position": "WR",
       "players": [
-        "Malik Nabers",
-        "Malachi Fields"
+        {
+          "name": "Malik Nabers",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/wtzlt46ijj1s22x88azm.jpg",
+          "profile": "https://www.giants.com/team/players-roster/malik-nabers/"
+        },
+        {
+          "name": "Malachi Fields",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/yitclq2zkgnmreatgbgz.jpg",
+          "profile": "https://www.giants.com/team/players-roster/malachi-fields/"
+        }
       ]
     },
     {
       "position": "WR",
       "players": [
-        "Darnell Mooney",
-        "Jalin Hyatt",
-        "Xavier Gipson"
+        {
+          "name": "Darnell Mooney",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/darnell-mooney/"
+        },
+        {
+          "name": "Jalin Hyatt",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/jalin-hyatt/"
+        },
+        {
+          "name": "Xavier Gipson",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/xavier-gipson/"
+        }
       ]
     },
     {
       "position": "LT",
       "players": [
-        "Andrew Thomas",
-        "J.C. Davis"
+        {
+          "name": "Andrew Thomas",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/y0odv1lhiibs88a0ryju.jpg",
+          "profile": "https://www.giants.com/team/players-roster/andrew-thomas/"
+        },
+        {
+          "name": "J.C. Davis",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/lfmr4wt0wy9yhzwktxep.jpg",
+          "profile": "https://www.giants.com/team/players-roster/j-c-davis/"
+        }
       ]
     },
     {
       "position": "LG",
       "players": [
-        "Jon Runyan Jr.",
-        "Aaron Stinnie",
-        "Josh Sills"
+        {
+          "name": "Jon Runyan Jr.",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/osfqjgiwhqijc6exgmas.jpg",
+          "profile": "https://www.giants.com/team/players-roster/jon-runyan/"
+        },
+        {
+          "name": "Aaron Stinnie",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ihlxdnq8bda4mlfqgz1w.jpg",
+          "profile": "https://www.giants.com/team/players-roster/aaron-stinnie/"
+        },
+        {
+          "name": "Josh Sills",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/josh-sills/"
+        }
       ]
     },
     {
       "position": "C",
       "players": [
-        "Bryan Hudson",
-        "John Michael Schmitz Jr."
+        {
+          "name": "Bryan Hudson",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/fttgtoulq1x9xfmsyasn.jpg",
+          "profile": "https://www.giants.com/team/players-roster/bryan-hudson/"
+        },
+        {
+          "name": "John Michael Schmitz Jr.",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/jpcqkgcthiny1yi6rp1i.jpg",
+          "profile": "https://www.giants.com/team/players-roster/john-michael-schmitz/"
+        }
       ]
     },
     {
       "position": "RG",
       "players": [
-        "Francis \"Sisi\" Mauigoa",
-        "Aaron Stinnie"
+        {
+          "name": "Francis \"Sisi\" Mauigoa",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/francis-mauigoa/"
+        },
+        {
+          "name": "Aaron Stinnie",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ihlxdnq8bda4mlfqgz1w.jpg",
+          "profile": "https://www.giants.com/team/players-roster/aaron-stinnie/"
+        }
       ]
     },
     {
       "position": "RT",
       "players": [
-        "Jermaine Eluemunor",
-        "Marcus Mbow"
+        {
+          "name": "Jermaine Eluemunor",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/toyxnbdwagpnelbvdycf.jpg",
+          "profile": "https://www.giants.com/team/players-roster/jermaine-eluemunor/"
+        },
+        {
+          "name": "Marcus Mbow",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/whdhrbtb57djl86mqb9l.jpg",
+          "profile": "https://www.giants.com/team/players-roster/marcus-mbow/"
+        }
       ]
     },
     {
       "position": "TE",
       "players": [
-        "Isaiah Likely",
-        "Theo Johnson",
-        "Chris Manhertz",
-        "Thomas Fidone II"
+        {
+          "name": "Isaiah Likely",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/isaiah-likely/"
+        },
+        {
+          "name": "Theo Johnson",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/e8xeeyedv6yvjw2ofndd.jpg",
+          "profile": "https://www.giants.com/team/players-roster/theo-johnson/"
+        },
+        {
+          "name": "Chris Manhertz",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/vz9j2ljyppvtclx0xwb3.jpg",
+          "profile": "https://www.giants.com/team/players-roster/chris-manhertz/"
+        },
+        {
+          "name": "Thomas Fidone II",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/hws1d8benr59datnijq3.jpg",
+          "profile": "https://www.giants.com/team/players-roster/thomas-fidone-ii/"
+        }
       ]
     },
     {
       "position": "QB",
       "players": [
-        "J.J. McCarthy",
-        "Jameis Winston"
+        {
+          "name": "J.J. McCarthy",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/j-j-mccarthy/"
+        },
+        {
+          "name": "Jameis Winston",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/wtb4zpiycz6hzd9f1nbq.jpg",
+          "profile": "https://www.giants.com/team/players-roster/jameis-winston/"
+        }
       ]
     },
     {
       "position": "FB",
       "players": [
-        "Patrick Ricard"
+        {
+          "name": "Patrick Ricard",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/patrick-ricard/"
+        }
       ]
     },
     {
       "position": "RB",
       "players": [
-        "Cam Skattebo",
-        "Devin Singletary",
-        "Gregory Desrosiers Jr."
+        {
+          "name": "Cam Skattebo",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/jurqkusahcir2rnsqm92.jpg",
+          "profile": "https://www.giants.com/team/players-roster/cam-skattebo/"
+        },
+        {
+          "name": "Devin Singletary",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ugnv3lr7cvzqw95fkl3n.jpg",
+          "profile": "https://www.giants.com/team/players-roster/devin-singletary/"
+        },
+        {
+          "name": "Gregory Desrosiers Jr.",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/gregory-desrosiers/"
+        }
       ]
     }
   ],
@@ -86,87 +190,191 @@
     {
       "position": "DT",
       "players": [
-        "Shelby Harris",
-        "Darius Alexander",
-        "Bobby Jamison-Travis"
+        {
+          "name": "Shelby Harris",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/shelby-harris/"
+        },
+        {
+          "name": "Darius Alexander",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/cdobkajufxdke22shlw4.jpg",
+          "profile": "https://www.giants.com/team/players-roster/darius-alexander/"
+        },
+        {
+          "name": "Bobby Jamison-Travis",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/vong3iwqjq9f6cei0lsw.jpg",
+          "profile": "https://www.giants.com/team/players-roster/bobby-jamison-travis/"
+        }
       ]
     },
     {
       "position": "NT",
       "players": [
-        "DJ Reader",
-        "C.J. Okoye"
+        {
+          "name": "DJ Reader",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/dj-reader/"
+        },
+        {
+          "name": "C.J. Okoye",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/c-j-okoye/"
+        }
       ]
     },
     {
       "position": "DE",
       "players": [
-        "Darius Alexander",
-        "Dawuane Smoot"
+        {
+          "name": "Darius Alexander",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/cdobkajufxdke22shlw4.jpg",
+          "profile": "https://www.giants.com/team/players-roster/darius-alexander/"
+        },
+        {
+          "name": "Dawuane Smoot",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/dawuane-smoot/"
+        }
       ]
     },
     {
       "position": "RUSH",
       "players": [
-        "Kayvon Thibodeaux",
-        "Trace Ford",
-        "Malik Harrison"
+        {
+          "name": "Kayvon Thibodeaux",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/abkisyp2oc0ocmpbck8q.jpg",
+          "profile": "https://www.giants.com/team/players-roster/kayvon-thibodeaux/"
+        },
+        {
+          "name": "Trace Ford",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/nhlpxl2ccgd0pn8ue3jf.jpg",
+          "profile": "https://www.giants.com/team/players-roster/trace-ford/"
+        },
+        {
+          "name": "Malik Harrison",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/malik-harrison/"
+        }
       ]
     },
     {
       "position": "MLB",
       "players": [
-        "Micah McFadden",
-        "Zaire Barnes"
+        {
+          "name": "Micah McFadden",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/oxw0iz0ertyuy3ljyd9u.jpg",
+          "profile": "https://www.giants.com/team/players-roster/micah-mcfadden/"
+        },
+        {
+          "name": "Zaire Barnes",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/zaire-barnes/"
+        }
       ]
     },
     {
       "position": "WLB",
       "players": [
-        "Arvell Reese",
-        "Jack Kelly"
+        {
+          "name": "Arvell Reese",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/s6dassvmt3u79hfbrckt.jpg",
+          "profile": "https://www.giants.com/team/players-roster/arvell-reese/"
+        },
+        {
+          "name": "Jack Kelly",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/phhvxuqlhrtmvmwy8trn.jpg",
+          "profile": "https://www.giants.com/team/players-roster/jack-kelly/"
+        }
       ]
     },
     {
       "position": "SAM",
       "players": [
-        "Abdul Carter",
-        "Kayvon Thibodeaux",
-        "Von Miller"
+        {
+          "name": "Abdul Carter",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ijbbtjc8wspdrobdoxx7.jpg",
+          "profile": "https://www.giants.com/team/players-roster/abdul-carter/"
+        },
+        {
+          "name": "Kayvon Thibodeaux",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/abkisyp2oc0ocmpbck8q.jpg",
+          "profile": "https://www.giants.com/team/players-roster/kayvon-thibodeaux/"
+        },
+        {
+          "name": "Von Miller",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/von-miller/"
+        }
       ]
     },
     {
       "position": "CB",
       "players": [
-        "Deonte Banks"
+        {
+          "name": "Deonte Banks",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/deonte-banks/"
+        }
       ]
     },
     {
       "position": "SS",
       "players": [
-        "Tyler Nubin",
-        "Elijah Campbell"
+        {
+          "name": "Tyler Nubin",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/offvjexpkgf7kvxwl6bh.jpg",
+          "profile": "https://www.giants.com/team/players-roster/tyler-nubin/"
+        },
+        {
+          "name": "Elijah Campbell",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/elijah-campbell/"
+        }
       ]
     },
     {
       "position": "FS",
       "players": [
-        "Jevón Holland",
-        "Ar'Darius Washington"
+        {
+          "name": "Jevón Holland",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/jevon-holland/"
+        },
+        {
+          "name": "Ar'Darius Washington",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/ar-darius-washington/"
+        }
       ]
     },
     {
       "position": "CB",
       "players": [
-        "Paulson Adebo",
-        "Colton Hood"
+        {
+          "name": "Paulson Adebo",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/qnvdhhnwsouz6wcarf3a.jpg",
+          "profile": "https://www.giants.com/team/players-roster/paulson-adebo/"
+        },
+        {
+          "name": "Colton Hood",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/hullgdc12e08gfeqwihm.jpg",
+          "profile": "https://www.giants.com/team/players-roster/colton-hood/"
+        }
       ]
     },
     {
       "position": "NB",
       "players": [
-        "Dru Phillips",
-        "Nic Jones"
+        {
+          "name": "Dru Phillips",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/fq5tdlobsph4dwd6lfid.jpg",
+          "profile": "https://www.giants.com/team/players-roster/andru-phillips/"
+        },
+        {
+          "name": "Nic Jones",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/lckxkj8ibhdqdqi6fdim.jpg",
+          "profile": "https://www.giants.com/team/players-roster/nic-jones/"
+        }
       ]
     }
   ],
@@ -174,38 +382,66 @@
     {
       "position": "P",
       "players": [
-        "Jordan Stout"
+        {
+          "name": "Jordan Stout",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/jordan-stout/"
+        }
       ]
     },
     {
       "position": "K",
       "players": [
-        "Dominic Zvada"
+        {
+          "name": "Dominic Zvada",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/uzu4vcxyltdkmoel2u9n.jpg",
+          "profile": "https://www.giants.com/team/players-roster/dominic-zvada/"
+        }
       ]
     },
     {
       "position": "H",
       "players": [
-        "Jordan Stout"
+        {
+          "name": "Jordan Stout",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/jordan-stout/"
+        }
       ]
     },
     {
       "position": "LS",
       "players": [
-        "Ben Mann"
+        {
+          "name": "Ben Mann",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ydva5xjt0jfkyhxhjeqg.jpg",
+          "profile": "https://www.giants.com/team/players-roster/ben-mann/"
+        }
       ]
     },
     {
       "position": "KOR",
       "players": [
-        "Deonte Banks",
-        "Devin Singletary"
+        {
+          "name": "Deonte Banks",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/deonte-banks/"
+        },
+        {
+          "name": "Devin Singletary",
+          "image": "https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/t_lazy/f_auto/giants/ugnv3lr7cvzqw95fkl3n.jpg",
+          "profile": "https://www.giants.com/team/players-roster/devin-singletary/"
+        }
       ]
     },
     {
       "position": "PR",
       "players": [
-        "Jevón Holland"
+        {
+          "name": "Jevón Holland",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/jevon-holland/"
+        }
       ]
     }
   ]
