@@ -1,10 +1,15 @@
-name: Test Giants Depth Chart
+name: Update Giants Depth Chart
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: write
 
 jobs:
-  test-depth-chart:
+  update-depth-chart:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,12 +24,19 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4
 
-      - name: Run depth chart script
+      - name: Fetch depth chart
         run: python fetch_depth_chart.py
 
-      - name: Upload depth chart JSON
-        uses: actions/upload-artifact@v4
-        with:
-          name: depth-chart
-          path: depth-chart.json
-          if-no-files-found: error
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add depth-chart.json
+
+          if git diff --cached --quiet; then
+            echo "No depth chart changes detected."
+          else
+            git commit -m "Update Giants depth chart"
+            git push
+          fi
