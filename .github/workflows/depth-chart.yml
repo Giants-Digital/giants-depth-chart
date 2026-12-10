@@ -21,3 +21,10 @@ jobs:
 
       - name: Run depth chart script
         run: python fetch_depth_chart.py
+
+      - name: Upload depth chart JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: depth-chart
+          path: depth-chart.json
+          if-no-files-found: error
