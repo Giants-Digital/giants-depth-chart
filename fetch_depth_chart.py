@@ -16,12 +16,23 @@ def main():
 
     tables = soup.find_all("table")
 
-    print(f"Page status: {response.status_code}")
-    print(f"Tables found: {len(tables)}")
+    sections = ["OFFENSE", "DEFENSE", "SPECIAL TEAMS"]
 
-    for index, table in enumerate(tables):
+    for section, table in zip(sections, tables):
+        print(f"\n===== {section} =====")
+
         rows = table.find_all("tr")
-        print(f"Table {index + 1}: {len(rows)} rows")
+
+        for row in rows:
+            cells = row.find_all(["th", "td"])
+
+            values = [
+                cell.get_text(" ", strip=True)
+                for cell in cells
+            ]
+
+            if values:
+                print(" | ".join(values))
 
 if __name__ == "__main__":
     main()
