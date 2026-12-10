@@ -13,20 +13,20 @@ response.raise_for_status()
 
 soup = BeautifulSoup(response.text, "html.parser")
 
-print("Page status:", response.status_code)
-
-print("\nPLAYER IMAGES FOUND:")
+print("PLAYER IMAGE OPTIONS:")
 
 for img in soup.find_all("img"):
-    src = (
-        img.get("src")
-        or img.get("data-src")
-        or ""
-    )
 
     alt = img.get("alt", "")
 
-    if "thomas" in alt.lower() or "headshot" in src.lower():
-        print("ALT:", alt)
-        print("IMAGE:", src)
-        print("---")
+    if "thomas" in alt.lower():
+
+        print("\nALT:", alt)
+
+        print("SRC:", img.get("src"))
+
+        print("DATA-SRC:", img.get("data-src"))
+
+        print("SRCSET:", img.get("srcset"))
+
+        print("DATA-SRCSET:", img.get("data-srcset"))
