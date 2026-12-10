@@ -1,0 +1,212 @@
+{
+  "offense": [
+    {
+      "position": "WR",
+      "players": [
+        "Malik Nabers",
+        "Malachi Fields"
+      ]
+    },
+    {
+      "position": "WR",
+      "players": [
+        "Darnell Mooney",
+        "Jalin Hyatt",
+        "Xavier Gipson"
+      ]
+    },
+    {
+      "position": "LT",
+      "players": [
+        "Andrew Thomas",
+        "J.C. Davis"
+      ]
+    },
+    {
+      "position": "LG",
+      "players": [
+        "Jon Runyan Jr.",
+        "Aaron Stinnie",
+        "Josh Sills"
+      ]
+    },
+    {
+      "position": "C",
+      "players": [
+        "Bryan Hudson",
+        "John Michael Schmitz Jr."
+      ]
+    },
+    {
+      "position": "RG",
+      "players": [
+        "Francis \"Sisi\" Mauigoa",
+        "Aaron Stinnie"
+      ]
+    },
+    {
+      "position": "RT",
+      "players": [
+        "Jermaine Eluemunor",
+        "Marcus Mbow"
+      ]
+    },
+    {
+      "position": "TE",
+      "players": [
+        "Isaiah Likely",
+        "Theo Johnson",
+        "Chris Manhertz",
+        "Thomas Fidone II"
+      ]
+    },
+    {
+      "position": "QB",
+      "players": [
+        "J.J. McCarthy",
+        "Jameis Winston"
+      ]
+    },
+    {
+      "position": "FB",
+      "players": [
+        "Patrick Ricard"
+      ]
+    },
+    {
+      "position": "RB",
+      "players": [
+        "Cam Skattebo",
+        "Devin Singletary",
+        "Gregory Desrosiers Jr."
+      ]
+    }
+  ],
+  "defense": [
+    {
+      "position": "DT",
+      "players": [
+        "Shelby Harris",
+        "Darius Alexander",
+        "Bobby Jamison-Travis"
+      ]
+    },
+    {
+      "position": "NT",
+      "players": [
+        "DJ Reader",
+        "C.J. Okoye"
+      ]
+    },
+    {
+      "position": "DE",
+      "players": [
+        "Darius Alexander",
+        "Dawuane Smoot"
+      ]
+    },
+    {
+      "position": "RUSH",
+      "players": [
+        "Kayvon Thibodeaux",
+        "Trace Ford",
+        "Malik Harrison"
+      ]
+    },
+    {
+      "position": "MLB",
+      "players": [
+        "Micah McFadden",
+        "Zaire Barnes"
+      ]
+    },
+    {
+      "position": "WLB",
+      "players": [
+        "Arvell Reese",
+        "Jack Kelly"
+      ]
+    },
+    {
+      "position": "SAM",
+      "players": [
+        "Abdul Carter",
+        "Kayvon Thibodeaux",
+        "Von Miller"
+      ]
+    },
+    {
+      "position": "CB",
+      "players": [
+        "Deonte Banks"
+      ]
+    },
+    {
+      "position": "SS",
+      "players": [
+        "Tyler Nubin",
+        "Elijah Campbell"
+      ]
+    },
+    {
+      "position": "FS",
+      "players": [
+        "Jevón Holland",
+        "Ar'Darius Washington"
+      ]
+    },
+    {
+      "position": "CB",
+      "players": [
+        "Paulson Adebo",
+        "Colton Hood"
+      ]
+    },
+    {
+      "position": "NB",
+      "players": [
+        "Dru Phillips",
+        "Nic Jones"
+      ]
+    }
+  ],
+  "specialTeams": [
+    {
+      "position": "P",
+      "players": [
+        "Jordan Stout"
+      ]
+    },
+    {
+      "position": "K",
+      "players": [
+        "Dominic Zvada"
+      ]
+    },
+    {
+      "position": "H",
+      "players": [
+        "Jordan Stout"
+      ]
+    },
+    {
+      "position": "LS",
+      "players": [
+        "Ben Mann"
+      ]
+    },
+    {
+      "position": "KOR",
+      "players": [
+        "Deonte Banks",
+        "Devin Singletary"
+      ]
+    },
+    {
+      "position": "PR",
+      "players": [
+        "Jevón Holland"
+      ]
+    }
+  ]
+}
