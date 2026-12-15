@@ -273,7 +273,7 @@ def main():
                 players.append({
                     "name": name,
                     "image": image or "",
-                    "profile": profile_url
+                    "profile": profile_url,
                     "depth": depth
                 })
 
