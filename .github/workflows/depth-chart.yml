@@ -3,7 +3,7 @@ name: Update Giants Depth Chart
 on:
   workflow_dispatch:
   schedule:
-  - cron: '15 * * * *'
+  - cron: '7 * * * *'
 
 
 permissions:
