@@ -224,7 +224,7 @@ def main():
 
             players = []
 
-            for depth, cell in enumerate(cells[1:], start=1): 
+            for depth, cell in enumerate(cells[1:], start=1):
                 links = cell.find_all("a", href=True)
                 
                 if not links:
@@ -233,53 +233,48 @@ def main():
                 for link in links:
                     name = link.get_text(" ", strip=True)
                     
-                if not name:
-                    continue
-
-                link = cell.find("a", href=True)
-
-                profile_url = ""
-
-                if link:
+                    if not name:
+                        continue
+                        
                     profile_url = urljoin(
                         BASE_URL,
                         link["href"]
                     )
-
+                    
                 profile_key = normalize_profile(profile_url)
                 name_key = normalize_name(name)
-
+                
                 # First try the injury report.
-                image = (
-                    injury_profiles.get(profile_key)
-                    or injury_names.get(name_key)
+            image = (
+                injury_profiles.get(profile_key)
+                or injury_names.get(name_key)
+            )
+
+            source = "INJURY REPORT"
+
+            # Fall back to the player's roster page.
+            if not image:
+                image = get_roster_headshot(
+                    profile_url,
+                    name
                 )
 
-                source = "INJURY REPORT"
-
-                # Fall back to the player's roster page.
-                if not image:
-                    image = get_roster_headshot(
-                        profile_url,
-                        name
-                    )
-
-                    source = (
-                        "ROSTER"
-                        if image
-                        else "MISSING"
-                    )
-
-                players.append({
-                    "name": name,
-                    "image": image or "",
-                    "profile": profile_url,
-                    "depth": depth
-                })
-
-                print(
-                    f"{position}: {name} | {source}"
+                source = (
+                    "ROSTER"
+                    if image
+                    else "MISSING"
                 )
+
+            players.append({
+                "name": name,
+                "image": image or "",
+                "profile": profile_url,
+                "depth": depth
+            })
+
+            print(
+                f"{position}: {name} | {source}"
+            )
 
             depth_chart[section].append({
                 "position": position,
