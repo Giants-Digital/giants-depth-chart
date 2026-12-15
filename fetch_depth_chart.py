@@ -5,8 +5,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://www.giants.com"
 
+BASE_URL = "https://www.giants.com"
 DEPTH_CHART_URL = BASE_URL + "/team/depth-chart"
 
 INJURY_URL = (
@@ -41,7 +41,6 @@ def normalize_profile(url):
 
 
 def get_injury_headshots():
-
     images_by_profile = {}
     images_by_name = {}
 
@@ -50,7 +49,6 @@ def get_injury_headshots():
         response.raise_for_status()
 
         data = response.json()
-
         weeks = data.get("weeks", {})
 
         if not isinstance(weeks, dict):
@@ -58,7 +56,7 @@ def get_injury_headshots():
 
         current = data.get("current")
 
-        # Prioritize the current week, then older weeks.
+        # Prioritize the current week.
         week_ids = list(weeks.keys())
 
         if current in week_ids:
@@ -66,12 +64,9 @@ def get_injury_headshots():
             week_ids.insert(0, current)
 
         for week_id in week_ids:
-
             week = weeks.get(week_id, {})
-
             teams = week.get("teams", [])
 
-            # Support either a single team or a list.
             if isinstance(teams, dict):
                 teams = [teams]
 
@@ -79,7 +74,6 @@ def get_injury_headshots():
                 continue
 
             for team in teams:
-
                 if not isinstance(team, dict):
                     continue
 
@@ -87,7 +81,6 @@ def get_injury_headshots():
                     continue
 
                 for player in team.get("players", []):
-
                     if not isinstance(player, dict):
                         continue
 
@@ -125,7 +118,6 @@ def get_injury_headshots():
 
 
 def get_roster_headshot(profile_url, player_name):
-
     if not profile_url:
         return ""
 
@@ -141,7 +133,6 @@ def get_roster_headshot(profile_url, player_name):
         soup = BeautifulSoup(response.text, "html.parser")
 
         for img in soup.find_all("img"):
-
             alt = img.get("alt", "").lower()
 
             src = (
@@ -154,11 +145,8 @@ def get_roster_headshot(profile_url, player_name):
                 normalize_name(player_name) in alt
                 and "static.clubs.nfl.com" in src
             ):
-
                 image_url = urljoin(profile_url, src)
 
-                # Use the same face-focused crop
-                # as the injury report.
                 image_url = re.sub(
                     r"/image/upload/.*?/giants/",
                     "/image/upload/"
@@ -178,7 +166,6 @@ def get_roster_headshot(profile_url, player_name):
 
 
 def main():
-
     injury_profiles, injury_names = get_injury_headshots()
 
     response = session.get(
@@ -206,87 +193,124 @@ def main():
     depth_chart = {}
 
     for section, table in zip(sections, tables):
-
         depth_chart[section] = []
 
         rows = table.find_all("tr")[1:]
 
         for row in rows:
-
-            cells = row.find_all(["th", "td"])
+            cells = row.find_all(["th", "td"], recursive=False)
 
             if not cells:
                 continue
 
             position = cells[0].get_text(
-                " ", strip=True
+                " ",
+                strip=True
             )
 
             players = []
 
+            # Each table cell represents a depth level.
             for depth, cell in enumerate(cells[1:], start=1):
+
+                # Capture every player link in the cell.
                 links = cell.find_all("a", href=True)
-                
-                if not links:
-                    continue
-                    
+
                 for link in links:
                     name = link.get_text(" ", strip=True)
-                    
+
                     if not name:
                         continue
-                        
+
                     profile_url = urljoin(
                         BASE_URL,
                         link["href"]
                     )
-                    
-                profile_key = normalize_profile(profile_url)
-                name_key = normalize_name(name)
-                
-                # First try the injury report.
-            image = (
-                injury_profiles.get(profile_key)
-                or injury_names.get(name_key)
-            )
 
-            source = "INJURY REPORT"
+                    profile_key = normalize_profile(profile_url)
+                    name_key = normalize_name(name)
 
-            # Fall back to the player's roster page.
-            if not image:
-                image = get_roster_headshot(
-                    profile_url,
-                    name
-                )
+                    # First try injury report headshots.
+                    image = (
+                        injury_profiles.get(profile_key)
+                        or injury_names.get(name_key)
+                    )
 
-                source = (
-                    "ROSTER"
-                    if image
-                    else "MISSING"
-                )
+                    source = "INJURY REPORT"
 
-            players.append({
-                "name": name,
-                "image": image or "",
-                "profile": profile_url,
-                "depth": depth
-            })
+                    # Fall back to roster headshots.
+                    if not image:
+                        image = get_roster_headshot(
+                            profile_url,
+                            name
+                        )
 
-            print(
-                f"{position}: {name} | {source}"
-            )
+                        source = (
+                            "ROSTER"
+                            if image
+                            else "MISSING"
+                        )
 
+                    # Save each player individually.
+                    players.append({
+                        "name": name,
+                        "image": image or "",
+                        "profile": profile_url,
+                        "depth": depth
+                    })
+
+                    print(
+                        f"{position}: {name} | "
+                        f"Depth {depth} | {source}"
+                    )
+
+            # Save the complete position.
             depth_chart[section].append({
                 "position": position,
                 "players": players
             })
 
+    # Validate before overwriting the existing JSON.
+    total_players = sum(
+        len(position["players"])
+        for positions in depth_chart.values()
+        for position in positions
+    )
+
+    print(f"\nTotal players captured: {total_players}")
+
+    if total_players < 40:
+        raise ValueError(
+            "Too few players captured. "
+            "Refusing to overwrite depth-chart.json."
+        )
+
+    # Validate the RB position.
+    rb_positions = [
+        position
+        for position in depth_chart["offense"]
+        if position["position"] == "RB"
+    ]
+
+    if not rb_positions:
+        raise ValueError("RB position missing from depth chart.")
+
+    rb_players = rb_positions[0]["players"]
+
+    print("\nRUNNING BACK DEPTH CHART:")
+
+    for player in rb_players:
+        print(
+            f"Depth {player['depth']}: "
+            f"{player['name']}"
+        )
+
+    # Save only after validation passes.
     with open(
         "depth-chart.json",
         "w",
         encoding="utf-8"
     ) as file:
-
         json.dump(
             depth_chart,
             file,
