@@ -224,10 +224,15 @@ def main():
 
             players = []
 
-            for cell in cells[1:]:
-
-                name = cell.get_text(" ", strip=True)
-
+            for depth, cell in enumerate(cells[1:], start=1): 
+                links = cell.find_all("a", href=True)
+                
+                if not links:
+                    continue
+                    
+                for link in links:
+                    name = link.get_text(" ", strip=True)
+                    
                 if not name:
                     continue
 
