@@ -84,15 +84,15 @@
       "position": "C",
       "players": [
         {
-          "name": "Bryan Hudson",
-          "image": "https://static.clubs.nfl.com/image/upload/c_fill,g_face,h_200,w_200/f_auto/giants/fttgtoulq1x9xfmsyasn",
-          "profile": "https://www.giants.com/team/players-roster/bryan-hudson/",
-          "depth": 1
-        },
-        {
           "name": "John Michael Schmitz Jr.",
           "image": "https://static.clubs.nfl.com/image/upload/c_fill,g_face,h_200,w_200/f_auto/giants/jpcqkgcthiny1yi6rp1i",
           "profile": "https://www.giants.com/team/players-roster/john-michael-schmitz/",
+          "depth": 1
+        },
+        {
+          "name": "Kendrick Green",
+          "image": "",
+          "profile": "https://www.giants.com/team/players-roster/kendrick-green/",
           "depth": 2
         }
       ]
